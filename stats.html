@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Zepix Sayaç</title>
+<style>
+@font-face{font-family:B;src:url(fonts/baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:B;src:url(fonts/baloo-2-latin-800-normal.woff2) format('woff2')}
+*{box-sizing:border-box}body{margin:0;font-family:B,system-ui,sans-serif;background:linear-gradient(160deg,#2b1055,#4a1d8f 55%,#1d0b3a);color:#fff;min-height:100vh;padding:18px 14px 40px}
+h1{margin:0 0 2px;font-size:26px}.sub{opacity:.75;font-size:13px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.c{background:rgba(255,255,255,.1);border-radius:16px;padding:12px}.c b{display:block;font-size:34px;line-height:1.1}.c span{font-size:13px;opacity:.85}.c.y{background:#ffcf3a;color:#2b1055}
+table{width:100%;border-collapse:collapse;background:rgba(0,0,0,.18);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:9px 6px;text-align:center}th{font-size:12px;opacity:.8;background:rgba(0,0,0,.2)}tr:nth-child(even) td{background:rgba(255,255,255,.04)}td:first-child{text-align:left}
+.l{display:block;margin-top:12px;background:#000;color:#fff;text-decoration:none;border-radius:14px;padding:13px;text-align:center;font-size:16px}
+.n{font-size:12px;opacity:.7;margin-top:14px;line-height:1.5}.err{background:#c0392b;padding:12px;border-radius:12px}
+</style></head><body>
+<h1>Zepix Sayaç</h1><div class="sub" id="t">Yükleniyor…</div>
+<div id="out"></div>
+<a class="l" href="https://appstoreconnect.apple.com/analytics/app/d30/6847855309/overview" target="_blank" rel="noopener">Apple indirme sayıları (App Store Connect)</a>
+<a class="l" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=1699509518349757&business_id=1521957539861013" target="_blank" rel="noopener">Facebook reklamları (harcama, tıklama)</a>
+<div class="n"><b>Reklamdan gelen:</b> reklama tıklayıp sayfamız açılan kişi.<br><b>App Store'a giden:</b> sayfamızın App Store'a yolladığı kişi.<br><b>Yeni oyuncu:</b> oyunu açıp isim seçen kişi (bizim sunucumuz, anında).<br>Apple'ın indirme sayısı 1-2 gün gecikmeli gelir. Sayfa her dakika kendini yeniler.</div>
+<script>
+var U="https://rbxtsnwvohclpencbtap.supabase.co/rest/v1/rpc/site_stats",K="sb_publishable_GbZHDy7efcsSkeM6uBhH7g_HAxHPHbZ";
+var key=(location.hash.match(/k=([A-Za-z0-9_-]+)/)||[])[1];
+function f(d){var p=d.split('-');return p[2]+'.'+p[1]}
+function load(){
+ if(!key){document.getElementById('out').innerHTML='<div class="err">Link eksik. Sana verdiğim linkin tamamını aç.</div>';document.getElementById('t').textContent='';return}
+ fetch(U,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify({p_key:key})}).then(function(r){return r.json()}).then(function(s){
+  if(!s||!s.days){document.getElementById('out').innerHTML='<div class="err">Link geçersiz.</div>';return}
+  var t=s.days[0],h='<div class="cards"><div class="c"><b>'+(t.tr_view+t.en_view)+'</b><span>Bugün reklamdan gelen</span></div><div class="c"><b>'+t.store+'</b><span>Bugün App Store\'a giden</span></div><div class="c y"><b>'+t.new_players+'</b><span>Bugün yeni oyuncu</span></div><div class="c"><b>'+s.total_players+'</b><span>Toplam oyuncu</span></div></div>';
+  h+='<table><tr><th>Gün</th><th>Gelen TR</th><th>Gelen EN</th><th>App Store\'a</th><th>Yeni oyuncu</th></tr>';
+  s.days.forEach(function(d){h+='<tr><td>'+f(d.day)+'</td><td>'+d.tr_view+'</td><td>'+d.en_view+'</td><td>'+d.store+'</td><td><b>'+d.new_players+'</b></td></tr>'});
+  document.getElementById('out').innerHTML=h+'</table>';
+  document.getElementById('t').textContent='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+ }).catch(function(){document.getElementById('t').textContent='Bağlantı hatası, tekrar deneniyor…'})}
+load();setInterval(load,60000);
+</script></body></html>
