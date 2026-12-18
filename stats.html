@@ -29,7 +29,7 @@ function load(){
   h+='<table><tr><th>Gün</th><th>Gelen TR</th><th>Gelen EN</th><th>App Store\'a</th><th>Yeni oyuncu</th></tr>';
   s.days.forEach(function(d){h+='<tr><td>'+f(d.day)+'</td><td>'+d.tr_view+'</td><td>'+d.en_view+'</td><td>'+d.store+'</td><td><b>'+d.new_players+'</b></td></tr>'});
   document.getElementById('out').innerHTML=h+'</table>';
-  document.getElementById('t').textContent='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('t').innerHTML='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'<span id=nx></span>';
  }).catch(function(){document.getElementById('t').textContent='Bağlantı hatası, tekrar deneniyor…'})}
-load();setInterval(load,60000);
+var left=60;function tick(){left--;if(left<=0){left=60;load()}var e=document.getElementById('nx');if(e)e.textContent=' · yenilenmesine '+left+' sn'}load();setInterval(tick,1000);document.addEventListener('visibilitychange',function(){if(!document.hidden){left=60;load()}});
 </script></body></html>
