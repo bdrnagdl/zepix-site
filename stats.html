@@ -16,7 +16,7 @@ th,td{padding:9px 6px;text-align:center}th{font-size:12px;opacity:.8;background:
 <div id="out"></div>
 <a class="l" href="https://appstoreconnect.apple.com/analytics/app/d30/6847855309/overview" target="_blank" rel="noopener">Apple indirme sayıları (App Store Connect)</a>
 <a class="l" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=1699509518349757&business_id=1521957539861013" target="_blank" rel="noopener">Facebook reklamları (harcama, tıklama)</a>
-<div class="n"><b>Reklamdan gelen:</b> reklama tıklayıp sayfamız açılan kişi.<br><b>App Store'a giden:</b> sayfamızın App Store'a yolladığı kişi.<br><b>Yeni oyuncu:</b> oyunu açıp isim seçen kişi (bizim sunucumuz, anında).<br>Apple'ın indirme sayısı 1-2 gün gecikmeli gelir. Sayfa her dakika kendini yeniler.</div>
+<div class="n"><b>Yeni oyuncu:</b> oyunu açıp isim koyan ya da Apple / Game Center ile giriş yapan kişi (bizim sunucumuz, anında görünür).<br>İndirip isim koymadan oynayan kişi burada görünmez; gerçek indirme sayısı Apple’da (1-2 gün gecikmeli).<br>Reklamların indirme başına ücreti Facebook reklam sayfasında. Sayfa her dakika kendini yeniler.</div>
 <script>
 var U="https://rbxtsnwvohclpencbtap.supabase.co/rest/v1/rpc/site_stats",K="sb_publishable_GbZHDy7efcsSkeM6uBhH7g_HAxHPHbZ";
 var key=(location.hash.match(/k=([A-Za-z0-9_-]+)/)||[])[1];
@@ -25,9 +25,9 @@ function load(){
  if(!key){document.getElementById('out').innerHTML='<div class="err">Link eksik. Sana verdiğim linkin tamamını aç.</div>';document.getElementById('t').textContent='';return}
  fetch(U,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify({p_key:key})}).then(function(r){return r.json()}).then(function(s){
   if(!s||!s.days){document.getElementById('out').innerHTML='<div class="err">Link geçersiz.</div>';return}
-  var t=s.days[0],h='<div class="cards"><div class="c"><b>'+(t.tr_view+t.en_view)+'</b><span>Bugün reklamdan gelen</span></div><div class="c"><b>'+t.store+'</b><span>Bugün App Store\'a giden</span></div><div class="c y"><b>'+t.new_players+'</b><span>Bugün yeni oyuncu</span></div><div class="c"><b>'+s.total_players+'</b><span>Toplam oyuncu</span></div></div>';
-  h+='<table><tr><th>Gün</th><th>Gelen TR</th><th>Gelen EN</th><th>App Store\'a</th><th>Yeni oyuncu</th></tr>';
-  s.days.forEach(function(d){h+='<tr><td>'+f(d.day)+'</td><td>'+d.tr_view+'</td><td>'+d.en_view+'</td><td>'+d.store+'</td><td><b>'+d.new_players+'</b></td></tr>'});
+  var t=s.days[0],ta=s.total_accounts!=null?s.total_accounts:s.total_players,h='<div class="cards"><div class="c y"><b>'+(t.new_accounts!=null?t.new_accounts:t.new_players)+'</b><span>Bugün yeni oyuncu</span></div><div class="c"><b>'+ta+'</b><span>Toplam oyuncu</span></div></div>';
+  h+='<table><tr><th>Gün</th><th>Yeni oyuncu</th><th>İsim koyan</th></tr>';
+  s.days.forEach(function(d){h+='<tr><td>'+f(d.day)+'</td><td><b>'+(d.new_accounts!=null?d.new_accounts:d.new_players)+'</b></td><td>'+d.new_players+'</td></tr>'});
   document.getElementById('out').innerHTML=h+'</table>';
   document.getElementById('t').innerHTML='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'<span id=nx></span>';
  }).catch(function(){document.getElementById('t').textContent='Bağlantı hatası, tekrar deneniyor…'})}
