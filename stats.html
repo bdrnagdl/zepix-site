@@ -28,7 +28,7 @@ function load(){
   var t=s.days[0],ta=s.total_accounts!=null?s.total_accounts:s.total_players,h='<div class="cards"><div class="c y"><b>'+(t.new_accounts!=null?t.new_accounts:t.new_players)+'</b><span>Bugün yeni oyuncu</span></div><div class="c"><b>'+ta+'</b><span>Toplam oyuncu</span></div></div>';
   h+='<table><tr><th>Gün</th><th>Yeni oyuncu</th><th>İsim koyan</th></tr>';
   s.days.forEach(function(d){h+='<tr><td>'+f(d.day)+'</td><td><b>'+(d.new_accounts!=null?d.new_accounts:d.new_players)+'</b></td><td>'+d.new_players+'</td></tr>'});
-  document.getElementById('out').innerHTML=h+'</table>';
+  h+='</table>';if(s.kaos){h+='<div class="cards" style="margin-top:18px"><div class="c y"><b>'+s.kaos_all+'</b><span>KAOS\'ta 20 haritayı bitiren</span></div><div class="c"><b>'+s.kaos[0].c+'</b><span>1. haritayı bitiren</span></div></div><table><tr><th>KAOS haritası</th><th>Bitiren oyuncu</th></tr>';s.kaos.forEach(function(x){h+='<tr><td>'+x.n+'. harita</td><td><b>'+x.c+'</b></td></tr>'});h+='</table>'}document.getElementById('out').innerHTML=h;
   document.getElementById('t').innerHTML='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'<span id=nx></span>';
  }).catch(function(){document.getElementById('t').textContent='Bağlantı hatası, tekrar deneniyor…'})}
 var left=60;function tick(){left--;if(left<=0){left=60;load()}var e=document.getElementById('nx');if(e)e.textContent=' · yenilenmesine '+left+' sn'}load();setInterval(tick,1000);document.addEventListener('visibilitychange',function(){if(!document.hidden){left=60;load()}});
