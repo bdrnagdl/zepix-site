@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Zepix Sayaç</title>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Zepix Sayaç</title><link rel="manifest" href="panel.webmanifest"><link rel="apple-touch-icon" href="img/panel-180.png"><meta name="theme-color" content="#0f1012">
 <style>
 @font-face{font-family:Exo;src:url(fonts/exo2-500.ttf);font-weight:400 600;font-display:swap}
 @font-face{font-family:Exo;src:url(fonts/exo2-700.ttf);font-weight:700 900;font-display:swap}
@@ -10,32 +10,64 @@ main{max-width:1100px;margin:0 auto;padding:22px 14px 60px}h1{margin:0;font-size
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,14px)}.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,3vw,20px) clamp(10px,3vw,20px);min-width:0}
 .c b{display:block;font-size:clamp(25px,6.4vw,44px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.c b i{font-style:normal;font-size:.62em}.c span{display:block;margin-top:3px;color:var(--dim);font-weight:600;font-size:clamp(13px,2.6vw,17px);line-height:1.3}
 .c.g{background:var(--gold);border-color:var(--gold);color:#2b1c00}.c.g span{color:#5b4208}.c.on b{color:#a8efb0}
-.w{margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.w{margin-top:14px;border:1px solid var(--line);border-radius:18px;overflow:hidden}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:13px 10px;text-align:center}th{background:#0c1130;color:var(--dim);font-size:15px;line-height:1.2;font-weight:700}td{font-weight:700;white-space:nowrap}tbody tr:nth-child(odd){background:var(--row)}tbody tr:nth-child(even){background:#0d1229}
 th:first-child,td:first-child{text-align:left;padding-left:18px}.days tbody tr:first-child td{color:var(--gold)}td.z{color:#59628f}
+h2{margin:26px 0 12px;font-size:clamp(21px,4vw,27px);line-height:1.2;font-weight:800}.sat td:last-child,.sat th:last-child{text-align:right;padding-right:18px}.sat td:nth-child(2),.sat th:nth-child(2){text-align:left}.sat td:nth-child(2){white-space:normal}.sat td:first-child{color:var(--dim);font-weight:600}.sat tr.y td{background:#3a3115;color:var(--gold)}
+.yeni{display:block;width:100%;margin:0 0 14px;border:0;border-radius:18px;padding:15px 18px;background:var(--gold);color:#2b1c00;font:800 19px/1.3 Exo,sans-serif;text-align:left;cursor:pointer}.bil{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}.bil p{margin:0;font-weight:600}.bil p+button,.bil form{margin-top:12px}.bil button{border:0;border-radius:14px;padding:13px 20px;background:var(--gold);color:#2b1c00;font:800 17px/1.2 Exo,sans-serif;cursor:pointer}.bil button.k{background:#2a3363;color:var(--ink)}.bil button:disabled{opacity:.55}.bil input{width:100%;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--row);color:var(--ink);font:600 16px Exo,sans-serif}[hidden]{display:none!important}
 .n{margin:14px 2px 0;color:var(--dim);font-size:15px}details{margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}summary{padding:14px 18px;font-weight:700;cursor:pointer}
 .l{display:block;margin-top:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;border-radius:16px;padding:14px;text-align:center;font-weight:700}
 @media(max-width:640px){.t,.n{font-size:14px}th{font-size:12px}td{font-size:16px}th,td{padding:11px 4px}th:first-child,td:first-child{padding-left:12px}}
-</style></head><body><main><h1>Zepix Sayaç</h1><p class="t" id="t">Yükleniyor…</p>
+</style></head><body><main><h1>Zepix Sayaç</h1><p class="t" id="t">Yükleniyor…</p><button class="yeni" id="yeni" hidden></button>
+<form class="bil" id="lk" hidden><p>Sana verilen panel linkini buraya yapıştır. Bir kez yeter.</p><input id="lki" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Link" aria-label="Panel linki" style="margin-top:12px"><button>Paneli aç</button></form>
 <div id="body" hidden><div class="cards" id="cards"></div>
+<section id="sat" hidden><h2>Satışlar</h2><div class="cards" id="sc"></div><div class="w"><table class="sat"><thead><tr><th>Zaman</th><th>Ürün</th><th>Tutar</th></tr></thead><tbody id="sr"></tbody></table></div><details id="sd" hidden><summary id="ss"></summary><table class="sat"><tbody id="sr2"></tbody></table></details><p class="n" id="sn"></p><div class="bil" id="bil" hidden><p id="bt"></p><button id="bb" hidden></button></div></section>
+<h2>Günler</h2>
 <div class="w"><table class="days"><thead><tr><th>Gün</th><th>Yeni oyuncu</th><th>Oynayan</th><th>Oynanan dakika</th><th>Oyuncu başına dakika</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="n">Türkiye saatiyle. Süre tahminidir, 27 Aralık'ta sayılmaya başladı; önceki günlerde yok (–). "Şu an oynayan", son 5 dakikada oyunu sunucumuza bağlanan kişidir.</p>
 <details><summary id="ks"></summary><table><thead><tr><th>KAOS haritası</th><th>Bitiren oyuncu</th></tr></thead><tbody id="kr"></tbody></table></details></div>
 <a class="l" href="https://appstoreconnect.apple.com/analytics/app/d30/6847855309/overview" target="_blank" rel="noopener">Apple indirme sayıları (App Store Connect)</a>
 <a class="l" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=1699509518349757&amp;business_id=1521957539861013" target="_blank" rel="noopener">Facebook reklamları (harcama, tıklama)</a></main>
 <script>
-const U="https://rbxtsnwvohclpencbtap.supabase.co/rest/v1/rpc/site_stats",K="sb_publishable_GbZHDy7efcsSkeM6uBhH7g_HAxHPHbZ",$=i=>document.getElementById(i),n=x=>Number(x).toLocaleString("tr-TR"),k1=x=>x.toLocaleString("tr-TR",{maximumFractionDigits:1});
-const key=()=>(location.hash.match(/k=([A-Za-z0-9_-]+)/)||[])[1];let left=0,last="",busy=false;
+const U="https://rbxtsnwvohclpencbtap.supabase.co",K="sb_publishable_GbZHDy7efcsSkeM6uBhH7g_HAxHPHbZ",$=i=>document.getElementById(i),n=x=>Number(x).toLocaleString("tr-TR"),k1=x=>x.toLocaleString("tr-TR",{maximumFractionDigits:1});
+const post=async(y,b)=>{const r=await fetch(U+y,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify(b),cache:"no-store"});if(!r.ok)throw 0;return r.json()};
+const bul=s=>(s.match(/k=([A-Za-z0-9_-]+)/)||[])[1],key=()=>{const h=bul(location.hash);try{if(h)localStorage.zk=h;return h||localStorage.zk}catch(e){return h}};let left=0,last="",busy=false;
 const say=(s,bad)=>{$("t").textContent=s;$("t").className="t"+(bad?" bad":"")},dk=s=>s==null?null:Math.round(s/60),per=d=>d.secs==null||!d.active?null:d.secs/60/d.active;
 function draw(p){const d=p.days[0],yok="–",card=(v,l,c="")=>`<div class="c ${c}"><b>${v}</b><span>${l}</span></div>`,birim=v=>v==null?yok:v+" <i>dk</i>",ort=per(d);
  $("cards").innerHTML=card(n(d.new_accounts),"Bugün yeni oyuncu","g")+card(n(p.total_accounts),"Toplam oyuncu")+card(p.online==null?yok:n(p.online),"Şu an oynayan",p.online?"on":"")+card(d.active==null?yok:n(d.active),"Bugün oynayan")+card(birim(d.secs==null?null:n(dk(d.secs))),"Bugün oynanan süre")+card(birim(ort==null?null:k1(ort)),"Oyuncu başına süre, bugün");
  const td=v=>v==null?`<td class="z">${yok}</td>`:`<td${v?"":' class="z"'}>${k1(v)}</td>`;
  $("rows").innerHTML=p.days.map(x=>`<tr><td>${x.day.slice(8)}.${x.day.slice(5,7)}</td>${td(x.new_accounts)}${td(x.active)}${td(dk(x.secs))}${td(per(x))}</tr>`).join("");
- if(p.kaos){$("ks").textContent=`KAOS: 20 haritayı bitiren ${n(p.kaos_all)} kişi`;$("kr").innerHTML=p.kaos.map(x=>`<tr><td>${x.n}. harita</td>${td(x.c)}</tr>`).join("")}$("body").hidden=false}
-async function load(){if(busy)return;if(!key()){say("Link eksik. Sana verilen linkin tamamını aç.",true);left=1e9;return}busy=true;
- try{const r=await fetch(U,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify({p_key:key()}),cache:"no-store"});if(!r.ok)throw 0;const p=await r.json();
-  if(!p||!p.days){$("body").hidden=true;last="";say("Bu link geçerli değil. Sana verilen linki olduğu gibi aç.",true);left=1e9;busy=false;return}
+ if(p.kaos){$("ks").textContent=`KAOS: ${p.kaos.length} haritayı bitiren ${n(p.kaos_all)} kişi`;$("kr").innerHTML=p.kaos.map(x=>`<tr><td>${x.n}. harita</td>${td(x.c)}</tr>`).join("")}$("body").hidden=false}
+async function load(){if(busy)return;if(!key()){say("Panel linki gerekiyor.",true);$("lk").hidden=false;left=1e9;return}$("lk").hidden=true;busy=true;
+ try{const p=await post("/rest/v1/rpc/site_stats",{p_key:key()});
+  if(!p||!p.days){$("body").hidden=true;$("lk").hidden=false;last="";say("Bu link geçerli değil. Sana verilen linki olduğu gibi aç.",true);left=1e9;busy=false;return}
   draw(p);last=new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});left=60}catch(e){say("Sunucuya ulaşılamadı, 20 saniye sonra yeniden denenecek.",true);last="";left=20}busy=false;tick()}
 const tick=()=>{if(last)say(`Son güncelleme: ${last} · yenilenmesine ${Math.max(0,left)} sn`)};
 setInterval(()=>{if(document.hidden||busy)return;left--;tick();if(left<=0)load()},1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&left<45)load()});addEventListener("hashchange",load);load();
+// ---- satışlar: 10 saniyede bir ----
+const para=v=>Number(v).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" TL",esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";"),ist=(d,o)=>d.toLocaleString("tr-TR",Object.assign({timeZone:"Europe/Istanbul"},o));
+const zaman=x=>{const d=new Date(x.at),gun=v=>ist(v,{day:"2-digit",month:"2-digit"}).replace(/\D/g,"."),g=gun(d),bugun=g===gun(new Date());return(bugun?"Bugün":g)+(x.kaba?"":" "+ist(d,{hour:"2-digit",minute:"2-digit"}))};
+let ilk=null,sbusy=false;const yeniler=new Set();
+async function satis(){if(sbusy||document.hidden||!key())return;sbusy=true;try{const s=await post("/rest/v1/rpc/site_sales",{p_key:key()});if(s&&s.list)ciz(s)}catch(e){}sbusy=false}
+function ciz(s){const en=Math.max(0,...s.list.map(x=>x.id));if(ilk!==null)s.list.filter(x=>x.id>ilk).forEach(x=>yeniler.add(x.id));ilk=Math.max(ilk||0,en);
+ const son=s.list.filter(x=>yeniler.has(x.id));$("yeni").hidden=!son.length;if(son.length)$("yeni").textContent=son.length===1?`Yeni satış: ${son[0].name}, ${para(son[0].tl)}`:`${son.length} yeni satış, toplam ${para(son.reduce((a,x)=>a+Number(x.tl),0))}`;document.title=(son.length?`(${son.length}) `:"")+"Zepix Sayaç";
+ const card=(v,l)=>`<div class="c"><b>${v}</b><span>${l}</span></div>`,b=v=>n(Math.round(v))+" <i>TL</i>";
+ $("sc").innerHTML=card(b(s.today_tl),`Bugün, ${n(s.today_n)} satış`)+card(b(s.tl),`Toplam, ${n(s.n)} satış`)+card(n(s.buyers),"Satın alan oyuncu");
+ const tr=x=>`<tr${yeniler.has(x.id)?' class="y"':""}><td>${zaman(x)}</td><td>${esc(x.name)}</td><td>${para(x.tl)}</td></tr>`;$("sr").innerHTML=s.list.slice(0,6).map(tr).join("")||'<tr><td colspan="3" class="z">Henüz satış yok</td></tr>';
+ $("sr2").innerHTML=s.list.slice(6).map(tr).join("");$("sd").hidden=s.list.length<7;$("ss").textContent=`Önceki ${n(s.list.length-6)} satış`;
+ $("sn").textContent=`Oyuncuların ödediği para, Türkiye fiyatıyla. KDV ve Apple payı çıkınca sana kalan yaklaşık ${n(Math.round(s.tl*.708))} TL. Kesin tutar App Store Connect'te; iadeler burada görünmez.`;$("sat").hidden=false}
+$("yeni").onclick=()=>{yeniler.clear();satis()};setInterval(satis,10000);document.addEventListener("visibilitychange",satis);addEventListener("hashchange",()=>{satis();bilgi()});
+$("lk").onsubmit=e=>{e.preventDefault();const v=$("lki").value.trim(),k=bul(v)||(/^[A-Za-z0-9_-]{8,}$/.test(v)?v:"");if(!k){say("Linki eksik yapıştırdın, tamamını kopyala.",true);return}$("lki").value="";location.hash="k="+k;if(key()===k){load();satis()}};
+// ---- telefona bildirim: iPhone'da yalnız ana ekrana eklenen sayfada açılır ----
+const F="/functions/v1/panel-push",evde=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,iph=/iPhone|iPad/.test(navigator.userAgent),var_=("serviceWorker"in navigator)&&("PushManager"in window)&&("Notification"in window);
+let reg=null,pub="";const bil=(m,d,k)=>{$("bil").hidden=false;$("bt").textContent=m;$("bb").hidden=!d;$("bb").disabled=false;$("bb").textContent=d||"";$("bb").className=k?"k":""};
+async function bilgi(){if(!key())return;if(!var_){if(iph&&!evde)bil("Satış olunca telefonuna bildirim gelsin istersen: Safari'de Paylaş düğmesine bas, Ana Ekrana Ekle'yi seç. Sonra ana ekrandaki Zepix simgesinden gir, burada bir düğme çıkacak.");return}
+ try{reg=await navigator.serviceWorker.register("panel-sw.js",{scope:"stats.html"});const s=await reg.pushManager.getSubscription();if(s&&Notification.permission==="granted")return bil("Satış bildirimi bu cihazda açık.","Kapat",true);
+  if(Notification.permission==="denied")return bil("Bildirim izni kapalı. Telefonun Ayarlar bölümünde Bildirimler'den Zepix Sayaç'ı aç.");pub=(await post(F,{a:"pub",k:key()})).pub;bil("Biri satın alınca telefonuna bildirim gelsin mi?","Bildirimi aç")}catch(e){}}
+$("bb").onclick=async()=>{const b=$("bb");b.disabled=true;try{const s=reg&&await reg.pushManager.getSubscription();
+ if(b.className==="k"){if(s){await post(F,{a:"off",k:key(),endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}return bilgi()}
+ if(await Notification.requestPermission()!=="granted")return bilgi();
+ const a=s||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(pub.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))});
+ try{await post(F,{a:"sub",k:key(),sub:a.toJSON()})}catch(e){await a.unsubscribe();throw e}bil("Satış bildirimi bu cihazda açık. Deneme bildirimi yolladık.","Kapat",true)}catch(e){bil("Bildirim açılamadı. Bir dakika sonra yeniden dene.","Bildirimi aç")}};
+satis();bilgi();
 </script></body></html>
